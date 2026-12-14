@@ -27,7 +27,10 @@ type ssh_kexalgorithms = choice(
     'ecdh-sha2-nistp256',
     'ecdh-sha2-nistp384',
     'ecdh-sha2-nistp521',
-    'curve25519-sha256@libssh.org'
+    'curve25519-sha256@libssh.org',
+    'sntrup761x25519-sha512',
+    'sntrup761x25519-sha512@openssh.com',
+    'mlkem768x25519-sha256'
 );
 
 type ssh_MACs = string with is_valid_ssh_MAC(SELF);

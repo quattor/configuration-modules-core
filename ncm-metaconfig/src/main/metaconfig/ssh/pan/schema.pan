@@ -22,7 +22,8 @@ type temp_ssh_gss_kexalgorithms = string with match (SELF, "^[+-]?(gss-(gex|grou
 );
 # Older versions include GSSAPI mechanisms in KEXAlgorithms, but only the SHA1 variants
 type temp_ssh_kexalgorithms = string with match (SELF, "^[+-]?(" +
-    "diffie-hellman-group(1-sha1|14-sha1|-exchange-sha1|-exchange-sha256)" +
+    "sntrup761x25519-sha512|sntrup761x25519-sha512@openssh.com|mlkem768x25519-sha256" +
+    "|diffie-hellman-group(1-sha1|14-sha1|-exchange-sha1|-exchange-sha256)" +
     "|ecdh-sha2-nistp(256|384|521)|curve25519-sha256@libssh.org" +
     "|gss-(gex|group1|group14)-sha1-)$"
 );
