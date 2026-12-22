@@ -4,6 +4,9 @@ declaration template metaconfig/perfsonar/buoy/schema;
 
 include 'pan/types';
 
+final variable OWMESH_CONFIG_FILE = "/opt/perfsonar_ps/perfsonarbuoy_ma/etc/owmesh.conf";
+final variable OWMESH_CONFIG_PATH = format("/software/components/metaconfig/services/{%s}", OWMESH_CONFIG_FILE);
+
 final variable BW_DEFS = dict(
     "data_dir",
     "/var/lib/perfsonar/perfsonarbuoy_ma/bwctl",
@@ -24,10 +27,9 @@ final variable OWAMP_DEFS = dict(
     "db", "owamp",
 );
 
-type buoy_nodestring = type_fqdn with {
-    exists("/software/components/metaconfig/services/{/opt/perfsonar_ps/perfsonarbuoy_ma/etc/owmesh.conf}/contents/nodes/" + SELF) ||
-    error ("Node specification must exist: " + SELF);
-};
+type buoy_nodestring = type_fqdn with exists(
+    OWMESH_CONFIG_PATH + "/contents/nodes/" + SELF
+) || error("Node specification must exist: %s", SELF);
 
 type buoy_service_globals = {
     "data_dir" : string
