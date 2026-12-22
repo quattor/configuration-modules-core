@@ -2,7 +2,7 @@ object template lookup_daemon;
 
 include 'metaconfig/perfsonar/lookup/daemon/config';
 
-prefix "/software/components/metaconfig/services/";
+prefix "/software/components/metaconfig/services";
 
 prefix "{/opt/perfsonar_ps/lookup_service/etc/daemon.conf}/contents/port/0";
 "portnum" = 9995;
