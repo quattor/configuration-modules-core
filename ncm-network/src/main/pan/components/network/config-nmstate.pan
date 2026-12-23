@@ -15,5 +15,6 @@ prefix "/software/components/network";
 # Add dependency that can't be added to rpm directly
 prefix '/software/packages';
 'nmstate' = dict();
+'NetworkManager' = dict();
 prefix "/system/aii/osinstall/ks";
 'packages' = append("NetworkManager-config-server");
