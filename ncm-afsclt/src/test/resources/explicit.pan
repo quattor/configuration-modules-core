@@ -14,7 +14,7 @@ prefix '/software/components/afsclt';
 'afs_mount' = '/afsmnt';
 'cachemount' = '/var/afs/cache';
 'cachesize' = '1422000';
-'cellservdb' = 'http://grand.central.org/dl/cellservdb/CellServDB';
+'cellservdb' = 'https://github.com/openafs-contrib/csdb/raw/refs/heads/master/CellServDB';
 'dispatch' = true;
 'enabled' = 'yes';
 'thiscell' = 'in2p3.fr';
